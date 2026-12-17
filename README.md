@@ -9,7 +9,7 @@ monitoring. Several servers form a Meshwork domain with one web console and redu
 includes every feature; a free 30-day trial runs on your own servers. It runs on Linux (RHEL / AlmaLinux and Debian / Ubuntu)
 and is managed from a web UI and an HTTP API.
 
-[Website](https://meshwork.pstreamer.tv) · [Documentation](https://doc2.pstreamer.tv/en/) · [Download the demo](https://github.com/perfect-soft/perfect-streamer/releases/tag/v1.11.1) · [Pricing](https://meshwork.pstreamer.tv/en/pricing/) · [Free 30-day trial](https://meshwork.pstreamer.tv/en/trial/) · [Help Center](https://support.pstreamer.tv/) · [Pre-sales & purchase](https://support.pstreamer.tv/crm/support/new/purchase) · [Support](mailto:support@pstreamer.tv)
+[Website](https://meshwork.pstreamer.tv) · [Documentation](https://doc2.pstreamer.tv/en/) · [Download the demo](https://github.com/perfect-soft/perfect-streamer/releases/tag/v2.2.0.702) · [Pricing](https://meshwork.pstreamer.tv/en/pricing/) · [Free 30-day trial](https://meshwork.pstreamer.tv/en/trial/) · [Help Center](https://support.pstreamer.tv/) · [Pre-sales & purchase](https://support.pstreamer.tv/crm/support/new/purchase) · [Support](mailto:support@pstreamer.tv)
 
 ![Streams list](assets/streams-list.png)
 
@@ -43,68 +43,50 @@ and a new web UI.
 
 *Screenshots: Perfect Streamer Meshwork web UI.*
 
-## Perfect Streamer Meshwork 2.1 beta
+## Perfect Streamer Meshwork 2.2
 
-Version **2.1** is out as a public **beta**: **Beta 3, 2.1.2.658** (package 2.1.2.658-1, 2026-11-18), in a separate beta
-channel of the package repository. The stable version stays **2.0.2.423** (package 2.0.2.423-2). The beta is for licensed
-(protected) installations; 2.x licences work on it. The free demo is not in the beta channel: `pstreamer-demo` stays on 2.0.2.
+**Version 2.2.0.702** (package 2.2.0.702-2, 2026-12-13) is the current stable release, in the main channel of the package
+repository. It brings together everything from the 2.1 betas. The free demo is on the same version:
+`pstreamer-demo` 2.2.0.702, see [Install the free demo](#install-the-free-demo).
 
-New in Beta 3:
-
-- **RTMP and RTMPS publishing:** software and hardware encoders publish streams to the node's own RTMP server.
-- **Archive:** export a fragment to an MPEG-TS or MP4 file without transcoding; the real broadcast time in archive playback.
-- **Console player:** watch a stream or an adaptive bundle right in the browser, the way a viewer sees it.
-- **Adaptive bundles:** a compatibility check of the variants for players, the variant order, and viewer failover to a
-  backup node.
-- **Domain library:** external sources on the Topology graph (folded in a large domain, hidden with a switch) and a new
-  stream from a library entry in one step.
-- **PSE2 encryption** for Pro-MPEG and PS1, and alerts to team messengers over a webhook.
-- **Test instance** next to a production node: try a new build without stopping the service.
-
-Also in 2.1:
+New in 2.2:
 
 - **Meshwork reserve for multicast outputs:** UDP, RTP and Pro-MPEG outputs of several streamers form one reserve group;
-  one node sends, and if its node, input or output fails another node takes over on the common timeline, without a gap
-  or a duplicate at the receivers.
-- **OTT / DVR reserve for viewers:** an HLS viewer whose node fails keeps watching from another node of the group
-  (Safari / iOS / tvOS, hls.js in browsers, ExoPlayer / Media3); a new viewer of a failed stream and a catch-up request for
-  a period this node has not recorded are redirected to a node that can serve them.
-- **SMPTE ST 2022-7:** RTP and Pro-MPEG inputs take one stream over two network paths and merge them packet by packet.
-- **SMPTE ST 2022-1 FEC:** standard Pro-MPEG FEC on inputs and outputs, with a FEC wait limit and counters.
-- **Reserve events and charts:** every reserve switch is in the stream's event log and on its statistics charts.
-- **TR 101 290:** stricter sync-byte and PCR checks.
+  one node sends, and if its node, input or output fails another node takes over on the common timeline, on a key frame,
+  without a gap or a duplicate at the receivers.
+- **OTT / DVR reserve for viewers:** an HLS viewer whose node fails keeps watching from another node of the group;
+  a new viewer of a failed stream and a catch-up request for a period this node has not recorded are redirected to a
+  node that can serve them.
+- **Timeshift and archive export:** watch a stream with a DVR archive from a past moment as live, with a constant delay,
+  over HLS, LL-HLS and DASH; export a fragment of the archive to an MPEG-TS or MP4 file without transcoding.
+- **Console player:** watch a stream or an adaptive bundle in the browser the way a viewer sees it: live, archive and
+  timeshift, seeking with the arrow keys, quality selection for adaptive bundles.
+- **RTMP and RTMPS publishing:** software and hardware encoders publish streams to the node's own RTMP server.
+- **SMPTE ST 2022-7 and ST 2022-1 FEC:** RTP and Pro-MPEG inputs take one stream over two network paths; standard
+  Pro-MPEG FEC on inputs and outputs.
+- **Transcoders:** AAC with the Fraunhofer FDK encoder (higher quality, about half the CPU load), audio encoded once for
+  outputs with the same settings, overload alerts.
+- **Monitoring:** «No data» on outputs, new alerts (transcoder overload, small UDP receive buffer, stalled processing
+  thread, A/V drift), alerts to team messengers over a webhook, SRT round-trip time and retransmissions.
+- **Security:** PSE2 encryption for Pro-MPEG and PS1.
+- **Installation:** a test instance next to a production node; the node chooses the licence key itself.
 
-Join the beta channel (the stable repository and key first, see [Install](#install-perfect-streamer-meshwork-2x-trial)):
-
-```sh
-# RHEL / AlmaLinux / Rocky 8+
-sudo dnf config-manager --add-repo=https://repo.pstreamer.tv/pub/pstreamer2-beta/pstreamer2-beta.repo
-sudo dnf install pstreamer
-
-# Debian / Ubuntu
-sudo wget https://repo.pstreamer.tv/pub/deb/dists/pstreamer2-beta/pstreamer2-beta.list -O /etc/apt/sources.list.d/pstreamer2-beta.list
-sudo apt-get update && sudo apt-get install pstreamer
-```
-
-Before moving a stable node to the beta, keep a copy of `/opt/pss/config/pss.json`; with it, going back to the stable
-version keeps every setting.
-
-[What's new in Beta 3](https://doc2.pstreamer.tv/en/manual/whats_new/index.html#whats-new-2-1-2-658) ·
-[How the beta programme works and how to leave it](https://doc2.pstreamer.tv/en/manual/extras/beta.html) ·
-[Install from the beta repository](https://doc2.pstreamer.tv/en/manual/install/beta.html) ·
-[Players and the OTT/DVR reserve](https://doc2.pstreamer.tv/en/manual/extras/ott_players.html)
-
-Beta feedback: a request in the [Help Center](https://support.pstreamer.tv/). The beta is supported on a best-effort basis.
+[What's new in 2.2.0](https://doc2.pstreamer.tv/en/manual/whats_new/index.html#whats-new-2-2-0-702) ·
+[Players and the OTT/DVR reserve](https://doc2.pstreamer.tv/en/manual/extras/ott_players.html) ·
+[Free demo: editions compared](https://doc2.pstreamer.tv/en/manual/install/demo.html)
 
 ## Editions
 
-| | Free demo (1.x) | Perfect Streamer Meshwork trial | Perfect Streamer Meshwork licence |
+| | Free demo | Perfect Streamer Meshwork trial | Perfect Streamer Meshwork licence |
 |---|---|---|---|
-| Where | this page, [Releases](https://github.com/perfect-soft/perfect-streamer/releases) | package repository | package repository |
-| Streams | up to 10 | unlimited | per licence |
-| Transcoding | software (CPU) | all transcoders | all transcoders |
+| Where | package repository, [Releases](https://github.com/perfect-soft/perfect-streamer/releases) | package repository | package repository |
+| Streams | up to 5 (SPTS) | unlimited | per licence |
+| Transcoding | software (CPU), one profile | all transcoders | all transcoders |
+| Meshwork | up to 3 nodes | unlimited | unlimited |
 | Time limit | none | 30 days | per licence |
 | Licence | [Demo licence](LICENSE.md): evaluation, non-commercial | EULA | EULA |
+
+Full comparison of the editions: [Free demo](https://doc2.pstreamer.tv/en/manual/install/demo.html).
 
 **Prices:** [yearly and perpetual licences per server](https://meshwork.pstreamer.tv/en/pricing/), every feature included.
 
@@ -139,24 +121,27 @@ sudo /opt/pss/tools/activate.sh
 Then open `http://<server>:8808` (login `admin`, password `admin`) and change the password.
 Full guide, RHEL 7 and other systems: [installation](https://doc2.pstreamer.tv/en/manual/install/index.html).
 
-## Install the free demo (1.x)
+## Install the free demo
 
-Download the `.rpm` or `.deb` of the [demo release](https://github.com/perfect-soft/perfect-streamer/releases/tag/v1.11.1), or install
-the newest demo build (1.12.3) from the 1.x repository:
+The demo is the `pstreamer-demo` package (2.2.0.702) from the same signed repository as the full edition, or a `.rpm` /
+`.deb` file from the [2.2.0.702 release](https://github.com/perfect-soft/perfect-streamer/releases/tag/v2.2.0.702):
 
 ```sh
 # RHEL / AlmaLinux / Rocky 8+
-sudo dnf config-manager --add-repo=https://repo.pstreamer.tv/pub/pstreamer/pstreamer.repo
+sudo dnf config-manager --add-repo=https://repo.pstreamer.tv/pub/pstreamer/pstreamer2.repo
 sudo dnf -y install pstreamer-demo
 
 # Debian / Ubuntu
 sudo wget https://repo.pstreamer.tv/pub/pstreamer-archive-keyring.gpg -O /usr/share/keyrings/pstreamer-archive-keyring.gpg
-sudo wget https://repo.pstreamer.tv/pub/deb/dists/pstreamer/pstreamer.list -O /etc/apt/sources.list.d/pstreamer.list
+sudo wget https://repo.pstreamer.tv/pub/deb/dists/pstreamer/pstreamer2.list -O /etc/apt/sources.list.d/pstreamer2.list
 sudo apt-get update && sudo apt-get install -y pstreamer-demo
 ```
 
-The demo needs no licence key and starts right after installation. Web UI: `http://<server>:8808`, login `admin` /
-`admin`. Documentation of the 1.x line: [doc.pstreamer.tv](https://doc.pstreamer.tv/en/index.html).
+The demo needs no licence key and no activation and starts right after installation. Web UI: `http://<server>:8808`,
+login `admin` / `admin`; change the password. `pstreamer-demo` and `pstreamer` exclude each other: to move to the trial or
+a licence, remove the demo first, then install `pstreamer`.
+The previous 1.x demo stays in the [1.11.1 release](https://github.com/perfect-soft/perfect-streamer/releases/tag/v1.11.1)
+and the 1.x repository; its documentation is at [doc.pstreamer.tv](https://doc.pstreamer.tv/en/index.html).
 
 ## After installation
 
